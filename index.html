@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book Finder — Căutare cărți</title>
+    <style>
+        /* Structură minimală pentru interfață */
+        :root { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color-scheme: light; }
+        body { margin: 0; padding: 2rem; background: #f7f7fb; }
+        .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 6px 18px rgba(10,20,40,0.06); }
+        h1 { margin: 0 0 1rem 0; font-size: 1.5rem; }
+        .search-row { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+        input[type="text"] { flex: 1; padding: 0.6rem 0.75rem; font-size: 1rem; border: 1px solid #d1d5db; border-radius: 6px; }
+        button { padding: 0.6rem 0.9rem; font-size: 1rem; border: none; background: #2563eb; color: #fff; border-radius: 6px; cursor: pointer; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        #results { margin-top: 1rem; min-height: 8rem; }
+        .results-empty { color: #6b7280; }
+        .book-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+        .book-item { padding: 0.75rem; border: 1px solid #e6e9ef; border-radius: 6px; background: #fff; display: flex; gap: 0.75rem; align-items: center; }
+        .book-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+        .book-title { font-weight: 600; }
+        .book-author { font-size: 0.9rem; color: #6b7280; }
+    </style>
+</head>
+<body>
+    <main class="container" role="main">
+        <h1>Book Finder — Găsește cărți după titlu, autor sau subiect</h1>
+
+        <form id="searchForm" class="search-row" aria-label="Formular de căutare">
+            <label for="query" class="visually-hidden">Cuvânt cheie</label>
+            <input id="query" name="query" type="text" placeholder="Introdu un titlu, autor sau subiect..." aria-label="Cuvânt cheie pentru căutare" />
+            <button id="searchBtn" type="submit">Caută</button>
+        </form>
+
+        <section id="results" aria-live="polite" aria-label="Rezultatele căutării">
+            <p class="results-empty">Introduceți un termen și apăsați "Caută" pentru a vedea rezultatele.</p>
+
+            <!-- Exemplu structură rezultat: populat din JavaScript -->
+            <!--
+            <ul class="book-list">
+                <li class="book-item">
+                    <div class="book-meta">
+                        <div class="book-title">Titlu carte</div>
+                        <div class="book-author">Autor • Editura</div>
+                    </div>
+                </li>
+            </ul>
+            -->
+        </section>
+    </main>
+
+    <script>
+        // Structură minimală JS pentru a preveni reîncărcarea paginii la submit.
+        // Logica reală de căutare va fi implementată ulterior.
+        (function () {
+            const form = document.getElementById('searchForm');
+            const queryInput = document.getElementById('query');
+            const results = document.getElementById('results');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const q = queryInput.value.trim();
+                results.innerHTML = '';
+                if (!q) {
+                    results.innerHTML = '<p class="results-empty">Vă rugăm introduceți un cuvânt cheie.</p>';
+                    return;
+                }
+                // Placeholder structural pentru rezultate
+                const ul = document.createElement('ul');
+                ul.className = 'book-list';
+                for (let i = 1; i <= 3; i++) {
+                    const li = document.createElement('li');
+                    li.className = 'book-item';
+                    li.innerHTML = '<div class="book-meta"><div class="book-title">Exemplu: ' + q + ' — Rezultatul ' + i + '</div><div class="book-author">Autor exemplu</div></div>';
+                    ul.appendChild(li);
+                }
+                results.appendChild(ul);
+            });
+        })();
+    </script>
+</body>
+</html>
